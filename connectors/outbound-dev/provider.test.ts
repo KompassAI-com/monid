@@ -25,6 +25,7 @@ const OUTBOUND_IDS = [
     "outbound-dev#people/enrich/email",
     "outbound-dev#people/enrich/phone",
     "outbound-dev#people/filters",
+    "outbound-dev#people/profile",
     "outbound-dev#people/search",
 ];
 const BASE = "https://api.outbound.dev/v1";
@@ -127,7 +128,7 @@ const IN_PROGRESS = {
     },
 };
 
-Deno.test("outbound-dev docs: fourteen ids, one inject and one error digest", async () => {
+Deno.test("outbound-dev docs: fifteen ids, one inject and one error digest", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints)
         .filter((id) => id.startsWith("outbound-dev#"))
@@ -192,6 +193,17 @@ Deno.test("outbound-dev: both lookups post to /people/enrich, and only the phone
         providers: "waterfall",
         find: "phone",
     });
+});
+
+Deno.test("outbound-dev#people/profile: posts the profile URL to /people/search with `limit: 1`", async () => {
+    const [request] = await wire(
+        "outbound-dev#people/profile",
+        { body: ANA },
+        [{ status: 200, body: { data: [], pagination: {}, filters: {} } }],
+    );
+    assertEquals(request.method, "POST");
+    assertEquals(request.url, `${BASE}/people/search`);
+    assertEquals(request.body, { ...ANA, limit: 1 });
 });
 
 Deno.test("outbound-dev#people/enrich/batch: the submit carries a run-stable idempotency key, the read follows the job id", async () => {

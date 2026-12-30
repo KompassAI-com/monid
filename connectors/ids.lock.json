@@ -677,6 +677,7 @@
         "outbound-dev#people/enrich/email",
         "outbound-dev#people/enrich/phone",
         "outbound-dev#people/filters",
+        "outbound-dev#people/profile",
         "outbound-dev#people/search",
         "parallel#mcp/fetch",
         "parallel#mcp/search",

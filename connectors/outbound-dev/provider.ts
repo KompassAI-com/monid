@@ -9,7 +9,7 @@ import { defineProvider, presets } from "@shared/core";
  *
  * TWO SHAPES live behind the one host:
  *
- *   - SYNC — the three searches, the filter values, the suggestions, the
+ *   - SYNC — the three searches, the profile lookup, the filter values, the suggestions, the
  *     company resolver, the email and phone lookups and email verification.
  *     One request, one answer.
  *   - ASYNC — the two counts and the bulk enrichment. A new count answers
@@ -30,6 +30,8 @@ import { defineProvider, presets } from "@shared/core";
  *
  *   - the three searches: $0.001 per record returned. An empty page, or a
  *     company nothing matches, is free.
+ *   - a LinkedIn profile lookup: $0.002 when the profile is found (price
+ *     list 2026-12-16). A miss is free.
  *   - a work email: $0.02 when outbound.dev's own data package finds it,
  *     $0.05 when a further provider does. A miss is free.
  *   - a phone number: $0.05 from the package, $0.10 from a further
